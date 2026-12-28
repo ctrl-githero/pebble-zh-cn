@@ -3,7 +3,9 @@
 Pebble Time 2（emery/obelix，200×228，202 PPI）简体中文语言包，CaliperMan（CLM）维护。
 安装后语言名显示 **CLM简体中文**，文件名统一带 CLM 标记，便于辨认来源。
 
-当前版本：**v13.4**（2026-12-26，真机验证好很多，先用此版观察）
+当前版本：**v13.5**（2026-12-28，上报版本对齐官方 manifest v9，防 App 自动顶掉；装机大半天未被顶掉）
+
+支持作者：[Ko-fi · CaliperMan](https://ko-fi.com/caliperman)
 
 ## 设计取向
 
@@ -17,14 +19,14 @@ Pebble Time 2（emery/obelix，200×228，202 PPI）简体中文语言包，Cali
 
 ## 结构
 
-- `src/` 构建脚本（build_v13_1.py … build_v13_4.py）
+- `src/` 构建脚本（build_v13_1.py … build_v13_5.py）
 - `releases/` 各版本 .pbl
 - `docs/` 三家对比报告、模拟图、模拟器截图、标尺网格自查图
 
 ## 二进制文件说明
 
 GitHub 连接器 snapshot 推送只支持 UTF-8 文本，不支持二进制。因此本仓库线上只存源码与文档；
-`.pbl`（v13 / v13.1 / v13.2 / CLM-v13.3 / CLM-v13.4）与 PNG 截图在本地归档
+`.pbl`（v13 / v13.1 / v13.2 / CLM-v13.3 / CLM-v13.4 / CLM-v13.5）与 PNG 截图在本地归档
 `~/workspace/pebble-zh-cn/releases/`、`docs/`，另同步 NAS `zh-test/`。
 补传方式：GitHub 网页 Upload files 拖拽上传（单文件 <25MB），或作为 Release 资产上传。
 
@@ -39,7 +41,8 @@ GitHub 连接器 snapshot 推送只支持 UTF-8 文本，不支持二进制。�
 
 - **思源黑体 / Noto Sans CJK SC**（Adobe + Google）：字形源，SIL Open Font License 1.1，见 LICENSE
 - **Ricky Xu**（[rickyxu83/pebble-zh-cn-notosans](https://github.com/rickyxu83/pebble-zh-cn-notosans)）：
-  字号梯度、粗细配对、valign 与非汉字字符集参考；天气日期吞字问题源自给 Ricky 的 Issue #2
+  字号梯度、粗细配对、valign 与非汉字字符集参考；天气日期吞字问题源自给 Ricky 的 Issue #2；
+  v13.5 防 App 自动顶掉的版本对齐修法源自 Ricky v12 的排查
 - **Jay（CaliperMan）v12 包**：汉字覆盖 9,867、翻译 955 条、防溢出字号思路、基线约定
 - **DEUSAW 汉化包**：三家对比参考，未采用其字形
 
@@ -47,3 +50,4 @@ GitHub 连接器 snapshot 推送只支持 UTF-8 文本，不支持二进制。�
 
 - 先删旧语言包再装新包，别覆盖装（覆盖装可能 NACK / 占新槽位）
 - `Project-Id-Version` 必须是纯数字，否则固件解析失败、整包降级为纯字体包（App 显示「未知」）
+- `Project-Id-Version` 须与官方 zh_CN manifest 版本一致（当前 9），不一致会被 App 自动顶掉换回官方包

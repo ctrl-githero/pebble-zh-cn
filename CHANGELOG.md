@@ -1,5 +1,20 @@
 # Changelog
 
+## v13.5 · CLM (2026-12-28)
+- 修复语言包被 Pebble 手机 App 自动顶掉：`Project-Id-Version` 由 `13` 改为 `9`，
+  对齐官方 zh_CN manifest 当前版本 v9
+  - 根因：App 自动更新比对已装 zh_CN 包的上报版本与官方 manifest，
+    不一致即判定为旧包，删除已装包并装回官方简体中文包
+    （2026-12-27 晚真机实测：CLM v13.4 被官方包顶掉，删旧重装后当晚再次被顶掉）
+  - `Language: zh_CN`、`Name: CLM简体中文` 不变；字体与全部翻译与 v13.4 逐字节一致，
+    仅改 MO 头版本字符串并重算 CRC；5,710,977 B
+  - 注意：官方 manifest 版本今后升高时，本包上报版本须同步跟随，否则会被再次顶掉
+- 真机反馈：2026-12-28 上午装机，至当晚大半天、多次 App 同步后仍显示 CLM简体中文，
+  未被官方包顶掉，修法初步成立
+- 致谢：Ricky Xu v12 已排查并修复此问题
+  （[rickyxu83/pebble-zh-cn-notosans v12](https://github.com/rickyxu83/pebble-zh-cn-notosans/releases/tag/v12)），
+  本版按其结论适配
+
 ## v13.4 · CLM (2026-12-26)
 - 修复语言名显示「未知」：`Project-Id-Version` 由 `CLM v13.3` 改回纯数字 `13`
   - 根因：该字段固件按纯数字解析为 pack version，非数字导致元数据解析失败，
